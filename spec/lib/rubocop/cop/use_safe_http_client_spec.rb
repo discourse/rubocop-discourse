@@ -5,8 +5,6 @@ RSpec.describe RuboCop::Cop::Discourse::UseSafeHttpClient, :config do
 
   let(:config) { RuboCop::Config.new }
 
-  before { config["Discourse/UseSafeHttpClient"]["Enabled"] = true }
-
   it "registers an offense for Net::HTTP" do
     expect_offense(<<~RUBY)
       Net::HTTP.get(URI(url))
