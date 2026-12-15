@@ -8,35 +8,58 @@ RSpec.describe RuboCop::Cop::Discourse::UseSafeHttpClient, :config do
   it "registers an offense for Net::HTTP" do
     expect_offense(<<~RUBY)
       Net::HTTP.get(URI(url))
-      ^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       Net::HTTP.start(uri.host, uri.port) { |http| http.request(request) }
-      ^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       ::Net::HTTP.new(host, port)
-      ^^^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       request = Net::HTTP::Post.new(uri)
-                ^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+                ^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       class Client < Net::HTTP; end
-                     ^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+                     ^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
     RUBY
   end
 
   it "registers an offense for open-uri" do
     expect_offense(<<~RUBY)
       require "open-uri"
-      ^^^^^^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       URI.open(url)
-      ^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       URI.parse(url).open
-      ^^^^^^^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
       URI(url).open.read
-      ^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Make outbound HTTP requests with Faraday or `FinalDestination`. Use `FinalDestination::HTTP` in place of `Net::HTTP`.
+      ^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
     RUBY
   end
 
-  it "does not register an offense for Faraday and FinalDestination" do
-    expect_no_offenses(<<~RUBY)
+  it "rejects direct clients and aliases" do
+    expect_offense(<<~RUBY)
       Faraday.get(url)
-      Faraday.new(url) { |f| f.request :json }
+      ^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      ::Faraday.new(url)
+      ^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      Faraday::Connection.new(url)
+      ^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      Faraday::RackBuilder.new
+      ^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      client = Faraday
+               ^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      Excon.post(url)
+      ^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+      require "faraday"
+      ^^^^^^^^^^^^^^^^^ Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+    RUBY
+  end
+
+  it "allows the HTTP client and integrations with third party gems" do
+    expect_no_offenses(<<~RUBY)
+      rescue_from Faraday::Error
+      rescue_from Faraday::TimeoutError
+      class Formatter < Faraday::Logging::Formatter; end
+      class Adapter < Faraday::Adapter::NetHttp; end
+      builder.adapter FinalDestination::FaradayAdapter
+      FinalDestination::HTTP.get_response(uri)
       FinalDestination::HTTP.start(uri.host, uri.port) { |http| http.request(request) }
       FinalDestination::HTTP::Post.new(uri)
       FinalDestination.new(url).get { |response, chunk, uri| chunk }
