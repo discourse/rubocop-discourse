@@ -24,6 +24,10 @@ Discourse/NoTlsVerificationBypass:
   Exclude:
     - "**/spec/**/*"
 
+Discourse/NoUnboundedHttpClient:
+  Description: "Make outbound HTTP requests with Faraday or `FinalDestination`."
+  Enabled: false
+
 Discourse/NoNetHttpSettingsInStartBlock:
   Description: "Do not assign connection settings inside the block given to `Net::HTTP.start`."
   Enabled: true
