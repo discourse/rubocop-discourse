@@ -25,7 +25,7 @@ Discourse/NoTlsVerificationBypass:
     - "**/spec/**/*"
 
 Discourse/UseSafeHttpClient:
-  Description: "Make outbound HTTP requests with Faraday or `FinalDestination`."
+  Description: "Use `FinalDestination::HTTP` for outbound HTTP requests."
   Enabled: true
   Exclude:
     - "**/spec/**/*"
