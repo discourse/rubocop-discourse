@@ -30,6 +30,7 @@ Discourse/UseSafeHttpClient:
   Exclude:
     - "**/spec/**/*"
     - "script/**/*"
+    - "bin/**/*"
 
 Discourse/NoNetHttpSettingsInStartBlock:
   Description: "Do not assign connection settings inside the block given to `Net::HTTP.start`."
