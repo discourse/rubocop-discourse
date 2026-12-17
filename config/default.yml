@@ -32,6 +32,14 @@ Discourse/UseSafeHttpClient:
     - "script/**/*"
     - "bin/**/*"
 
+Discourse/UseSafeZipReader:
+  Description: "Use `Compression::SafeZipReader.open` for reading ZIP archives."
+  Enabled: true
+
+Discourse/NoUnsandboxedPdfReader:
+  Description: "Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`."
+  Enabled: true
+
 Discourse/NoNetHttpSettingsInStartBlock:
   Description: "Do not assign connection settings inside the block given to `Net::HTTP.start`."
   Enabled: true
