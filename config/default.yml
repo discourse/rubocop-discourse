@@ -40,6 +40,10 @@ Discourse/NoUnsandboxedPdfReader:
   Description: "Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`."
   Enabled: true
 
+Discourse/NoDynamicGsubReplacement:
+  Description: "Use block form for `gsub`, `gsub!`, `sub`, and `sub!` with dynamic replacements."
+  Enabled: true
+
 Discourse/NoNetHttpSettingsInStartBlock:
   Description: "Do not assign connection settings inside the block given to `Net::HTTP.start`."
   Enabled: true
