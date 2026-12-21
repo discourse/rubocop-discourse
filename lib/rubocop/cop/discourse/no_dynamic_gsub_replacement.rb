@@ -14,8 +14,8 @@ module RuboCop
       # match) or `` \` `` (the entire string before the match) to:
       #
       # 1. Inject or relocate surrounding content across structural boundaries
-      #    (for example, duplicating text from inside a code fence or quote into
-      #    an active markup context during a rewrite).
+      #    (for example, duplicating text from an escaped or quoted section into
+      #    an active context during a rewrite).
       # 2. Trigger exponential string amplification when backreferences expand
       #    across multiple matches, exhausting CPU or memory.
       #
