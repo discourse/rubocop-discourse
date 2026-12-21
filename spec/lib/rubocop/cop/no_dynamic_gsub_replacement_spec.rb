@@ -8,15 +8,15 @@ RSpec.describe RuboCop::Cop::Discourse::NoDynamicGsubReplacement, :config do
   it "registers an offense for dynamic replacements in gsub, gsub!, sub, and sub!" do
     expect_offense(<<~RUBY)
       raw.gsub(match, replacement)
-                      ^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument so backslash sequences are not interpreted as backreferences.
+                      ^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
       raw.gsub!(pattern, upload.url)
-                         ^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub!(pattern) { replacement }`) instead of a dynamic replacement argument so backslash sequences are not interpreted as backreferences.
+                         ^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub!(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
       raw.sub(pattern, "prefix \#{value}")
-                       ^^^^^^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`sub(pattern) { replacement }`) instead of a dynamic replacement argument so backslash sequences are not interpreted as backreferences.
+                       ^^^^^^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`sub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
       raw&.sub!(pattern, cond ? a : b)
-                         ^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`sub!(pattern) { replacement }`) instead of a dynamic replacement argument so backslash sequences are not interpreted as backreferences.
+                         ^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`sub!(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
       raw.gsub(pattern, @replacement)
-                        ^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument so backslash sequences are not interpreted as backreferences.
+                        ^^^^^^^^^^^^ Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
     RUBY
   end
 

@@ -41,7 +41,7 @@ Discourse/NoUnsandboxedPdfReader:
   Enabled: true
 
 Discourse/NoDynamicGsubReplacement:
-  Description: "Use block form for `gsub`, `gsub!`, `sub`, and `sub!` with dynamic replacements."
+  Description: "Use block form for `gsub`, `gsub!`, `sub`, and `sub!` with dynamic replacements to prevent regex backreference injection."
   Enabled: true
 
 Discourse/NoNetHttpSettingsInStartBlock:
