@@ -30,7 +30,7 @@ RSpec.describe RuboCop::Cop::Discourse::RequestSpecStructure, :config do
           end
         end
 
-        describe "#destroy", if: true do
+        describe "#destroy", :aggregate_failures, if: true do
         end
       end
     RUBY
@@ -66,6 +66,10 @@ RSpec.describe RuboCop::Cop::Discourse::RequestSpecStructure, :config do
       RSpec.describe BookmarksController do
         describe "#create and #destroy" do
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ %{action_message}
+        end
+
+        describe "#create", "#destroy" do
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ %{action_message}
         end
 
         describe "GET #index" do

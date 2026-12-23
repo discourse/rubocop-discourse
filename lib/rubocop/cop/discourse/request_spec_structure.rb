@@ -60,7 +60,7 @@ module RuboCop
         PATTERN
 
         def_node_matcher :action_group?, <<~'PATTERN'
-          (any_block (send _ _ (str /\A#\w+[?!]?\z/) ...) ...)
+          (any_block (send _ _ (str /\A#\w+\z/) {hash sym}*) ...)
         PATTERN
       end
     end
