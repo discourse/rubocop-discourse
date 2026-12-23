@@ -7,7 +7,8 @@ module RuboCop
       # the outermost group describes that controller by its full name, and each
       # group directly inside it describes one action.
       #
-      # A plugin spec may mirror a controller in the plugin or in Discourse core.
+      # A plugin spec may mirror a controller in the plugin, or one in Discourse core
+      # when the plugin is checked out under `plugins/`.
       # Multisite specs live in a separate `*_controller_multisite_spec.rb` file.
       #
       # @example
@@ -68,6 +69,11 @@ module RuboCop
         end
         alias on_numblock on_block
         alias on_itblock on_block
+
+        def external_dependency_checksum
+          controller_paths = Dir.glob("{,plugins/*/}app/controllers/**/*_controller.rb").sort
+          Digest::SHA1.hexdigest(controller_paths.join("\n"))
+        end
 
         private
 

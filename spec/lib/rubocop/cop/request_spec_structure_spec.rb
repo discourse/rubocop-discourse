@@ -127,4 +127,10 @@ RSpec.describe RuboCop::Cop::Discourse::RequestSpecStructure, :config, :isolated
       end
     RUBY
   end
+
+  it "invalidates cached results when a controller file is added" do
+    expect { FileUtils.touch("app/controllers/users_controller.rb") }.to change {
+      cop.external_dependency_checksum
+    }
+  end
 end
