@@ -98,7 +98,7 @@ Discourse/NoSystemSpecMetadata:
     - "**/spec/**/*"
 
 Discourse/RequestSpecStructure:
-  Description: "Mirror a controller in each request spec file, with one group per action."
+  Description: "Test one controller per request spec file, at the matching path, with one group per action."
   Enabled: false
   Include:
     - "**/spec/requests/**/*_spec.rb"

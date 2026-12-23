@@ -3,13 +3,23 @@
 module RuboCop
   module Cop
     module Discourse
-      # Request specs test controllers. The spec file mirrors the controller file,
-      # the outermost group describes that controller by its full name, and each
-      # group directly inside it describes one action.
+      # Makes the request spec for any controller action easy to find. Each file in
+      # `spec/requests` tests one controller, and each group directly inside it
+      # tests one action.
       #
-      # A plugin spec may mirror a controller in the plugin, or one in Discourse core
-      # when the plugin is checked out under `plugins/`.
-      # Multisite specs live in a separate `*_controller_multisite_spec.rb` file.
+      # - The spec path matches the controller path, so
+      #   `app/controllers/admin/users_controller.rb` is tested by
+      #   `spec/requests/admin/users_controller_spec.rb`.
+      # - The outermost group describes the controller by its full name.
+      # - Each group directly inside it is named after one action, such as `"#show"`.
+      #   Scenarios such as `context "when logged in"` go inside the action's group.
+      #
+      # Specs that do not test one controller belong elsewhere, such as
+      # `spec/integration`.
+      #
+      # A plugin spec may test a controller in the plugin, or one in Discourse core
+      # when the plugin is checked out under `plugins/`. Multisite specs live in a
+      # separate `*_controller_multisite_spec.rb` file.
       #
       # @example
       #   # app/controllers/admin/users_controller.rb
@@ -52,9 +62,9 @@ module RuboCop
       #   end
       class RequestSpecStructure < RuboCop::Cop::RSpec::Base
         CONTROLLER_MSG =
-          "Mirror a controller: `spec/requests/admin/users_controller_spec.rb` describes `Admin::UsersController` from `app/controllers/admin/users_controller.rb`. Move other specs out of `spec/requests`."
+          "Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move specs that do not test one controller to `spec/integration`."
         ACTION_MSG =
-          'Describe a single controller action, such as `describe "#show"`, directly inside the controller group.'
+          'Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.'
 
         def on_block(node)
           return unless example_group?(node)
