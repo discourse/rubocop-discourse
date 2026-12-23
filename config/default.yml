@@ -97,6 +97,14 @@ Discourse/NoSystemSpecMetadata:
   Include:
     - "**/spec/**/*"
 
+Discourse/RequestSpecStructure:
+  Description: "Describe one controller per request spec group, with one nested group per action."
+  Enabled: false
+  Include:
+    - "**/spec/requests/**/*_spec.rb"
+  Exclude:
+    - "**/spec/requests/api/**/*"
+
 Discourse/Plugins/CallRequiresPlugin:
   Enabled: true
   Include:
