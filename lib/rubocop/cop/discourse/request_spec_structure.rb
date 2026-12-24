@@ -14,8 +14,8 @@ module RuboCop
       # - Each group directly inside it is named after one action, such as `"#show"`.
       #   Scenarios such as `context "when logged in"` go inside the action's group.
       #
-      # Specs that do not test one controller belong elsewhere, such as
-      # `spec/integration`.
+      # API documentation specs belong in `spec/api`. Other specs that do not test
+      # one controller belong elsewhere, such as `spec/integration`.
       #
       # A plugin spec may test a controller in the plugin, or one in Discourse core
       # when the plugin is checked out under `plugins/`. Multisite specs live in a
@@ -62,7 +62,7 @@ module RuboCop
       #   end
       class RequestSpecStructure < RuboCop::Cop::RSpec::Base
         CONTROLLER_MSG =
-          "Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move specs that do not test one controller to `spec/integration`."
+          "Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`."
         ACTION_MSG =
           'Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.'
 

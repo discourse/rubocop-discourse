@@ -102,8 +102,6 @@ Discourse/RequestSpecStructure:
   Enabled: false
   Include:
     - "**/spec/requests/**/*_spec.rb"
-  Exclude:
-    - "**/spec/requests/api/**/*"
 
 Discourse/Plugins/CallRequiresPlugin:
   Enabled: true
