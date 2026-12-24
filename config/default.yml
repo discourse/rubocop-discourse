@@ -97,6 +97,12 @@ Discourse/NoSystemSpecMetadata:
   Include:
     - "**/spec/**/*"
 
+Discourse/RequestSpecStructure:
+  Description: "Test one controller per request spec file, at the matching path, with one group per action."
+  Enabled: false
+  Include:
+    - "**/spec/requests/**/*_spec.rb"
+
 Discourse/Plugins/CallRequiresPlugin:
   Enabled: true
   Include:
